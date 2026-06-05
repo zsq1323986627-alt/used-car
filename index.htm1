@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>车易得 - 二手车交易平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .car-card {
+            transition: all 0.3s ease;
+        }
+        .car-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://picsum.photos/id/1015/1920/1080');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 顶部导航 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-car text-3xl text-blue-600"></i>
+                    <div>
+                        <span class="text-2xl font-bold text-gray-900">车易得</span>
+                        <span class="text-sm text-gray-500 block -mt-1">二手车</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href=" " class="hover:text-blue-600 transition-colors">首页</a >
+                    <a href="#cars" class="hover:text-blue-600 transition-colors">二手车</a >
+                    <a href="#" class="hover:text-blue-600 transition-colors">卖车</a >
+                    <a href="#" class="hover:text-blue-600 transition-colors">估价</a >
+                    <a href="#" class="hover:text-blue-600 transition-colors">新闻</a >
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSearch()" 
+                            class="flex items-center gap-2 px-4 py-2 text-sm border border-gray-300 rounded-full hover:bg-gray-50">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>搜索车辆</span>
+                    </button>
+                    <button onclick="alert('登录功能开发中')"
+                            class="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium">
+                        发布卖车
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <header class="hero-bg h-[580px] flex items-center text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">找到您的理想二手车</h1>
+            <p class="text-xl mb-10 max-w-lg mx-auto">超过5000辆认证二手车 · 7天无理由退车 · 全国联保</p >
+            
+            <!-- 快速搜索 -->
+            <div class="max-w-3xl mx-auto bg-white/95 backdrop-blur-md rounded-2xl p-2 shadow-2xl">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <div class="flex-1">
+                        <select id="brand" class="w-full px-4 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 text-gray-900">
+                            <option value="">所有品牌</option>
+                            <option value="宝马">宝马</option>
+                            <option value="奔驰">奔驰</option>
+                            <option value="奥迪">奥迪</option>
+                            <option value="特斯拉">特斯拉</option>
+                            <option value="丰田">丰田</option>
+                        </select>
+                    </div>
+                    <div class="flex-1">
+                        <input type="text" id="keyword" placeholder="车型/关键词" 
+                               class="w-full px-4 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500">
+                    </div>
+                    <button onclick="searchCars()" 
+                            class="md:w-40 bg-blue-600 hover:bg-blue-700 transition-colors text-white font-medium py-4 px-8 rounded-xl flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-search"></i>
+                        <span>搜索</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 统计数据 -->
+    <div class="bg-white py-6 border-b">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-3 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-3xl font-bold text-blue-600">5284</div>
+                <div class="text-sm text-gray-500">在售车辆</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold text-blue-600">98.7%</div>
+                <div class="text-sm text-gray-500">车况认证通过率</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold text-blue-600">1243</div>
+                <div class="text-sm text-gray-500">本月成交</div>
+            </div>
+            <div class="hidden md:block">
+                <div class="text-3xl font-bold text-blue-600">15天</div>
+                <div class="text-sm text-gray-500">平均成交周期</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 车辆列表 -->
+    <section id="cars" class="max-w-7xl mx-auto px-6 py-12">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-900">精选二手车</h2>
+            <a href="#" class="text-blue-600 hover:underline flex items-center gap-1 text-sm font-medium">
+                查看全部 <i class="fa-solid fa-arrow-right"></i>
+            </a >
+        </div>
+
+        <div id="car-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- 车辆卡片将由 JS 动态生成 -->
+        </div>
+    </section>
+
+    <!-- 卖车优势 -->
+    <section class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-3">为什么选择车易得？</h2>
+                <p class="text-gray-400">专业·透明·安心</p >
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-shield-halved text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">360° 检测报告</h3>
+                    <p class="text-gray-400">专业技师检测，透明公开每一项车况</p >
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-handshake text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">7天无理由退车</h3>
+                    <p class="text-gray-400">不满意随时退，还可享受最高3年质保</p >
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-truck text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">全国配送</h3>
+                    <p class="text-gray-400">上门提车 + 物流配送，一站式服务</p >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-10">
+                <div>
+                    <div class="flex items-center gap-3 text-white mb-6">
+                        <i class="fa-solid fa-car text-3xl"></i>
+                        <span class="text-2xl font-bold">车易得</span>
+                    </div>
+                    <p class="text-sm">中国领先的二手车交易平台</p >
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-4">关于我们</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">平台介绍</a ></li>
+                        <li><a href="#" class="hover:text-white">联系我们</a ></li>
+                        <li><a href="#" class="hover:text-white">招贤纳士</a ></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-4">帮助中心</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">如何买车</a ></li>
+                        <li><a href="#" class="hover:text-white">如何卖车</a ></li>
+                        <li><a href="#" class="hover:text-white">常见问题</a ></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-4">关注我们</h4>
+                    <div class="flex gap-4 text-2xl">
+                        <i class="fa-brands fa-weixin hover:text-white cursor-pointer"></i>
+                        <i class="fa-brands fa-weibo hover:text-white cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-xs text-center">
+                © 2026 车易得二手车平台 版权所有 | 京ICP备12345678号
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 模拟车辆数据
+        const cars = [
+            {
+                id: 1,
+                title: "2022 宝马 3系 325Li M运动套装",
+                price: "23.8",
+                mileage: "2.8万公里",
+                year: "2022",
+                location: "北京",
+                img: "https://picsum.photos/id/1015/400/280",
+                tag: "准新车"
+            },
+            {
+                id: 2,
+                title: "2023 特斯拉 Model 3 高性能版",
+                price: "26.9",
+                mileage: "1.2万公里",
+                year: "2023",
+                location: "上海",
+                img: "https://picsum.photos/id/106/400/280",
+                tag: "热销"
+            },
+            {
+                id: 3,
+                title: "2021 奔驰 C260L 运动版",
+                price: "21.5",
+                mileage: "4.5万公里",
+                year: "2021",
+                location: "广州",
+                img: "https://picsum.photos/id/1074/400/280",
+                tag: ""
+            },
+            {
+                id: 4,
+                title: "2020 奥迪 A4L 40 TFSI",
+                price: "16.8",
+                mileage: "6.8万公里",
+                year: "2020",
+                location: "深圳",
+                img: "https://picsum.photos/id/201/400/280",
+                tag: "认证"
+            }
+        ];
+
+        // 渲染车辆卡片
+        function renderCars(filteredCars = cars) {
+            const grid = document.getElementById('car-grid');
+            grid.innerHTML = '';
+            
+            filteredCars.forEach(car => {
+                const cardHTML = `
+                    <div class="car-card bg-white rounded-2xl overflow-hidden border border-gray-100 cursor-pointer" onclick="viewCar(${car.id})">
+                        <div class="relative">
+                            < img src="${car.img}" alt="${car.title}" class="w-full h-48 object-cover">
+                            ${car.tag ? `<div class="absolute top-3 left-3 bg-orange-500 text-white text-xs px-3 py-1 rounded-full">${car.tag}</div>` : ''}
+                        </div>
+                        <div class="p-5">
+                            <div class="font-semibold text-lg leading-tight mb-2">${car.title}</div>
+                            <div class="text-2xl font-bold text-blue-600 mb-3">¥${car.price}万</div>
+                            <div class="flex justify-between text-sm text-gray-500">
+                                <div>${car.year}年</div>
+                                <div>${car.mileage}</div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t text-xs flex items-center gap-2 text-gray-500">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>${car.location}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHTML;
+            });
+        }
+
+        function searchCars() {
+            const keyword = document.getElementById('keyword').value.toLowerCase();
+            const brand = document.getElementById('brand').value;
+            
+            let filtered = cars;
+            
+            if (keyword) {
+                filtered = filtered.filter(car => 
+                    car.title.toLowerCase().includes(keyword)
+                );
+            }
+            
+            if (brand) {
+                filtered = filtered.filter(car => 
+                    car.title.includes(brand)
+                );
+            }
+            
+            renderCars(filtered);
+        }
+
+        function viewCar(id) {
+            alert(`您点击了车辆 ID: ${id} 的详情页（演示）\n\n实际项目中这里会跳转到详细车辆页面`);
+        }
+
+        function toggleSearch() {
+            alert("搜索功能已激活，请在顶部搜索栏输入");
+        }
+
+        // 初始化
+        window.onload = function() {
+            renderCars();
+            
+            // Tailwind script already loaded
+        };
+    </script>
+</body>
+</html>
